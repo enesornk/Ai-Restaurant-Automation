@@ -62,7 +62,7 @@ Yönetici (Admin) Raporlar panelinde, işletmenin finansal sağlığını analiz
    cd Ai-Restaurant-Automation
    ```
 2. **SQL Server & Veritabanı:**
-   - MS SQL Server kurulumunun `ENES-ORNEK-ASUS\SQLEXPRESS` instance'ı veya lokal adresiniz ile aktif olduğundan emin olun.
+   - MS SQL Server kurulumunun kendi lokal adresinizle (Örn: localhost, .\SQLEXPRESS veya 127.0.0.1) aktif olduğundan emin olun.
    - SQL Server Management Studio (SSMS) vb. ile `RestoranDB` isimli veritabanını oluşturun.
 3. **Gereksinimleri Yükleyin:**
    ```bash
