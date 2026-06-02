@@ -1,0 +1,356 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f8f8f8;
+}
+
+header {
+    background: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+}
+
+header h1 {
+    color: #ff4d4d;
+    margin: 0;
+}
+
+.masa-no {
+    font-weight: bold;
+    background: #eee;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.kategori-bar {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    padding: 15px;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+}
+
+.kategori-bar button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 20px;
+    background: #f05f5f;
+    color: white;
+    cursor: pointer;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.05);
+    padding: 16px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}
+
+.card img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.card h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.card .price {
+    color: #e63946;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+.card p {
+    font-size: 14px;
+    color: #555;
+}
+
+.sepet-butonu {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.sepet-butonu:hover {
+    background: #2891ff;
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 10px 20px rgba(0, 123, 255, 0.25);
+}
+
+.sepet-bar {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #28a745;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bildirim {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    display: none;
+    z-index: 1000;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.geri-linki {
+    display: block;
+    text-align: center;
+    margin-top: 30px;
+    text-decoration: none;
+    color: #007bff;
+}
+.sepet-container {
+    max-width: 600px;
+    margin: 30px auto;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    padding: 20px;
+}
+
+.urun {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.toplam {
+    text-align: right;
+    font-weight: bold;
+    font-size: 18px;
+    margin-top: 20px;
+}
+
+.geri-linki {
+    display: inline-block;
+    text-decoration: none;
+    color: #007bff;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.urun div {
+    display: flex;
+    align-items: center;
+}
+
+.adet-container {
+    display: flex;
+    align-items: center;
+    margin-left: 10px;
+}
+
+.adet-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.azalt-btn {
+    background: #dc3545;
+    color: white;
+}
+
+.arttir-btn {
+    background: #28a745;
+    color: white;
+}
+
+.adet-sayi {
+    margin: 0 8px;
+    font-weight: bold;
+}
+
+.urun-adi {
+    display: flex;
+    align-items: center;
+}
+
+.urun-adet {
+    background: #f8f9fa;
+    color: #212529;
+    border-radius: 4px;
+    padding: 2px 6px;
+    margin-left: 8px;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+.sepet-bar.cart-pulse {
+    animation: cartPulse 0.65s ease;
+}
+
+@keyframes cartPulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    35% {
+        transform: scale(1.12);
+        box-shadow: 0 14px 28px rgba(40, 167, 69, 0.35);
+    }
+    65% {
+        transform: scale(0.96);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+}
+
+.siparis-card.siparis-yeni {
+    background: linear-gradient(180deg, #fff7f7 0%, #fff0f0 100%);
+    border: 1px solid rgba(220, 53, 69, 0.14);
+    box-shadow: 0 12px 24px rgba(220, 53, 69, 0.08);
+}
+
+.siparis-card.siparis-hazirlaniyor {
+    background: linear-gradient(180deg, #fffaf0 0%, #fff4df 100%);
+    border: 1px solid rgba(255, 193, 7, 0.2);
+    box-shadow: 0 12px 24px rgba(255, 193, 7, 0.10);
+}
+
+.siparis-card.siparis-hazir {
+    background: linear-gradient(180deg, #f4fff7 0%, #ebfff1 100%);
+    border: 1px solid rgba(40, 167, 69, 0.18);
+    box-shadow: 0 12px 24px rgba(40, 167, 69, 0.09);
+}
+
+.siparis-card.siparis-teslim {
+    background: linear-gradient(180deg, #f8f9fb 0%, #f1f3f6 100%);
+    border: 1px solid rgba(108, 117, 125, 0.16);
+}
+/* Sesli Komut Dinleme Efekti */
+.listening {
+    background-color: #e74c3c !important; /* Kırmızı arka plan */
+    border-color: #c0392b !important;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(231, 76, 60, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(231, 76, 60, 0);
+    }
+}
+
+/* --- MOBİL UYUMLULUK (RESPONSIVE) --- */
+@media screen and (max-width: 768px) {
+    /* 1. Üst Başlık Kısmını Alt Alta ve Ortaya Hizala */
+    header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 10px 5px;
+    }
+
+    header h1 {
+        font-size: 2rem;
+        margin: 5px 0;
+    }
+
+    .masa-no {
+        margin: 5px 0 15px 0;
+        font-size: 1.1rem;
+    }
+
+    /* 2. Yapay Zeka Kutusunu Ekrana Tam Sığdır */
+    .ai-container {
+        width: 95% !important;
+        padding: 15px !important;
+        margin: 0 auto 20px auto !important;
+        box-sizing: border-box;
+    }
+
+    /* 3. Arama Kutusu ve Butonların Sıkışmasını Engelle (Sığmazsa alt satıra at) */
+    .ai-container > div:last-child {
+        flex-wrap: wrap; 
+        gap: 10px !important;
+    }
+
+    /* Input kutusunu %100 yapıp üst satıra alıyoruz */
+    #aiInput {
+        flex: 1 1 100% !important; 
+        margin-bottom: 5px;
+    }
+
+    /* Mikrofon butonu boyutunu korusun */
+    #micBtn {
+        flex: 0 0 45px !important;
+    }
+
+    /* ÖNER butonu kalan tüm alanı doldursun */
+    #aiSubmitBtn {
+        flex: 1 1 auto !important; 
+    }
+
+    /* 4. Yemek Grid ve Kategoriler (Önceki yazdıklarımız) */
+    .menu-grid {
+        display: grid;
+        grid-template-columns: 1fr; /* Sadece 1 sütun */
+        gap: 15px;
+        padding: 10px;
+    }
+
+    .kategori-bar {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch; /* iOS'ta kaymak gibi kaydırma */
+    }
+}

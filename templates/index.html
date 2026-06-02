@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dijital Menü</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        .ai-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #764ba2;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .kategori-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+
+        .kategori-buton {
+            display: flex;
+            align-items: center;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 20px;
+            background: #f05f5f;
+            color: white;
+            cursor: pointer;
+            margin: 0 5px;
+        }
+
+        .food-image {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            background: none;
+            border: none;
+        }
+
+        .info-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #e63946;
+            color: white;
+            border: none;
+            font-weight: bold;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            margin-left: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .nutrition-item {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .nutrition-label {
+            font-size: 12px;
+            color: #666;
+            display: block;
+        }
+
+        .nutrition-value {
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .allergen-box {
+            margin-top: 15px;
+            padding: 10px;
+            background: #fff3cd;
+            border-radius: 8px;
+            color: #856404;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Dijital Menü</h1>
+        <div class="masa-no">Masa No: <span style="color:#e63946;">{{ masa }}</span></div>
+        <div class="ai-container"
+            style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; border-radius: 15px; margin: 20px auto; max-width: 800px; color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+            <div style="text-align: center; margin-bottom: 15px;">
+                <h3 style="margin: 0; font-size: 1.5rem;">✨ Yapay Zeka Menü Asistanı</h3>
+                <p style="margin: 5px 0 0; opacity: 0.9; font-size: 0.9rem;">Ne yemek istediğini veya diyet kurallarını
+                    söyle, sana özel menü hazırlayayım.</p>
+            </div>
+
+            <div style="display: flex; gap: 12px; align-items: center; width: 100%;">
+            
+            <input type="text" id="aiInput" placeholder="Örn: 1000 kaloriyi geçmesin, fıstıksız..." 
+                   style="flex: 1; padding: 12px 20px; border-radius: 25px; border: none; outline: none; font-size: 1rem; height: 45px; box-sizing: border-box;">
+            
+            <button id="micBtn" onclick="startVoice()" title="Sesli Yaz"
+                    style="flex-shrink: 0; background: rgba(255,255,255,0.25); border: 1px solid rgba(255,255,255,0.4); width: 45px; height: 45px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s;">
+                <img src="/static/images/icons/mic.svg" alt="Mikrofon" width="22" height="22" style="filter: invert(1); pointer-events: none;">
+            </button>
+
+            <button id="aiSubmitBtn" onclick="askAI()" 
+                    style="flex-shrink: 0; background: #ff9a9e; color: white; border: none; padding: 0 30px; height: 45px; border-radius: 25px; font-weight: bold; cursor: pointer; transition: transform 0.2s; font-size: 1rem;">
+                ÖNER
+            </button>
+        </div>
+        </div>
+
+        <div id="aiModal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); align-items: center; justify-content: center;">
+            <div style="background-color: white; padding: 25px; border-radius: 15px; width: 90%; max-width: 500px; position: relative; max-height: 80vh; overflow-y: auto;">
+                <span onclick="document.getElementById('aiModal').style.display='none'" style="position: absolute; right: 20px; top: 15px; font-size: 24px; cursor: pointer; color: #888;">&times;</span>
+                
+                <div id="aiLoading" style="text-align: center; padding: 30px 0; display: none;">
+                    <div class="ai-spinner"></div>
+                    <h3 style="color: #764ba2; margin-top: 15px;">Şefimiz Menünüzü Hazırlıyor...</h3>
+                    <p style="color: #666; font-size: 0.9rem;">Diyetinize ve isteklerinize en uygun lezzetler seçiliyor, lütfen bekleyin.</p>
+                </div>
+
+                <div id="aiContent" style="display: none;">
+                    <h3 style="color: #764ba2; margin-top: 0;">🍽️ Sana Özel Menü</h3>
+                    <p id="aiResultText" style="color: #666; font-style: italic;"></p>
+
+                    <div id="aiMenuResults" style="margin-top: 20px;"></div>
+
+                    <div style="display: flex; gap: 10px; margin-top: 20px;">
+                        <button onclick="document.getElementById('aiModal').style.display='none'"
+                            style="flex: 1; background: #f1f3f5; color: #333; padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s;">
+                            Tamamdır
+                        </button>
+                        <button id="aiAddAllBtn" onclick="aiMenuyuSepeteEkle()"
+                            style="flex: 2; background: #e63946; color: white; padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 6px rgba(230, 57, 70, 0.3);">
+                            Tümünü Sepete Ekle
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="kategori-bar">
+        <button onclick="filtreleKategori('Tümü')" class="kategori-buton">
+            <img src="/static/images/food/all.svg" alt="Tümü" class="kategori-icon">
+            Tümü
+        </button>
+        <button onclick="filtreleKategori('Ana Yemek')" class="kategori-buton">
+            <img src="/static/images/food/main.svg" alt="Ana Yemek" class="kategori-icon">
+            Ana Yemek
+        </button>
+        <button onclick="filtreleKategori('Başlangıç')" class="kategori-buton">
+            <img src="/static/images/food/appetizer.svg" alt="Başlangıç" class="kategori-icon">
+            Başlangıç
+        </button>
+        <button onclick="filtreleKategori('Tatlı')" class="kategori-buton">
+            <img src="/static/images/food/dessert.svg" alt="Tatlı" class="kategori-icon">
+            Tatlı
+        </button>
+        <button onclick="filtreleKategori('Çorba')" class="kategori-buton">
+            <img src="/static/images/food/soup.svg" alt="Çorba" class="kategori-icon">
+            Çorba
+        </button>
+        <button onclick="filtreleKategori('İçecek')" class="kategori-buton">
+            <img src="/static/images/food/beverage.svg" alt="İçecek" class="kategori-icon">
+            İçecek
+        </button>
+    </div>
+
+    <div class="menu-grid">
+        {% for urun in menu %}
+        <div class="card" data-kategori="{{ urun.kategori }}" data-kalori="{{ urun.kalori }}"
+            data-protein="{{ urun.protein }}" data-yag="{{ urun.yag }}" data-karbonhidrat="{{ urun.karbonhidrat }}"
+            data-seker="{{ urun.seker }}" data-gramaj="{{ urun.gramaj }}" data-alerjenler="{{ urun.alerjenler }}">
+
+            {% if urun.ad == 'Izgara Tavuk' %}
+            <img src="/static/images/food/grilled-chicken.svg" alt="{{ urun.ad }}" class="food-image">
+            {% elif urun.ad == 'Karışık Pizza' %}
+            <img src="/static/images/food/pizza.svg" alt="{{ urun.ad }}" class="food-image">
+            {% elif urun.ad == 'Sezar Salata' %}
+            <img src="/static/images/food/salad.svg" alt="{{ urun.ad }}" class="food-image">
+            {% elif urun.ad == 'Tiramisu' %}
+            <img src="/static/images/food/tiramisu.svg" alt="{{ urun.ad }}" class="food-image">
+            {% elif urun.ad == 'Limonata' %}
+            <img src="/static/images/food/lemonade.svg" alt="{{ urun.ad }}" class="food-image">
+            {% elif urun.kategori == 'Ana Yemek' %}
+            <img src="/static/images/food/main.svg" alt="{{ urun.ad }}" class="food-image">
+            {% elif urun.kategori == 'Başlangıç' %}
+            <img src="/static/images/food/appetizer.svg" alt="{{ urun.ad }}" class="food-image">
+            {% elif urun.kategori == 'Tatlı' %}
+            <img src="/static/images/food/dessert.svg" alt="{{ urun.ad }}" class="food-image">
+            {% elif urun.kategori == 'İçecek' %}
+            <img src="/static/images/food/beverage.svg" alt="{{ urun.ad }}" class="food-image">
+            {% elif urun.kategori == 'Çorba' %}
+            <img src="/static/images/food/soup.svg" alt="{{ urun.ad }}" class="food-image">
+            {% else %}
+            <img src="/static/images/food/all.svg" alt="{{ urun.ad }}" class="food-image">
+            {% endif %}
+
+            <h3>{{ urun.ad }}</h3>
+            <div class="price">{{ urun.fiyat }} ₺</div>
+            <p>{{ urun.aciklama }}</p>
+            <div style="display: flex; align-items: center; justify-content: center;">
+                <button class="sepet-butonu" onclick='sepeteEkle("{{ urun.ad | escape }}", {{ urun.fiyat }})'>Sepete
+                    Ekle</button>
+                <button class="info-btn" onclick="openModal(this)">i</button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div id="sepetButonu" class="sepet-bar" onclick="sepeteGit()">
+        <img src="/static/images/icons/cart.svg" alt="Sepet" width="20" height="20"
+            style="filter: invert(1); margin-right: 5px;">
+        <span id="sepetSayisi">0 ürün - 0.00₺</span>
+    </div>
+
+    <div id="bildirim" class="bildirim"></div>
+
+    <!-- Besin Değerleri Modalı -->
+    <div id="nutritionModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h2 id="modalUrunAdi" style="margin-top: 0; color: #e63946;">Ürün Adı</h2>
+
+            <div class="nutrition-grid">
+                <div class="nutrition-item">
+                    <span class="nutrition-label">Kalori</span>
+                    <span class="nutrition-value" id="modalKalori">-</span>
+                </div>
+                <div class="nutrition-item">
+                    <span class="nutrition-label">Protein</span>
+                    <span class="nutrition-value" id="modalProtein">-</span>
+                </div>
+                <div class="nutrition-item">
+                    <span class="nutrition-label">Karbonhidrat</span>
+                    <span class="nutrition-value" id="modalKarbonhidrat">-</span>
+                </div>
+                <div class="nutrition-item">
+                    <span class="nutrition-label">Yağ</span>
+                    <span class="nutrition-value" id="modalYag">-</span>
+                </div>
+                <div class="nutrition-item">
+                    <span class="nutrition-label">Şeker</span>
+                    <span class="nutrition-value" id="modalSeker">-</span>
+                </div>
+                <div class="nutrition-item">
+                    <span class="nutrition-label">Gramaj</span>
+                    <span class="nutrition-value" id="modalGramaj">-</span>
+                </div>
+            </div>
+
+            <div id="modalAlerjenBox" class="allergen-box" style="display: none;">
+                <strong>⚠️ Alerjenler:</strong> <span id="modalAlerjenler"></span>
+            </div>
+        </div>
+    </div>
+    <div id="smartSuggestion" style="display: none; position: fixed; bottom: 80px; right: 20px; background: white; padding: 15px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); width: 300px; z-index: 2000; border-left: 5px solid #e63946; animation: slideInRight 0.5s ease;">
+        <div style="display: flex; justify-content: space-between; align-items: start;">
+            <div>
+                <strong style="color: #e63946; font-size: 14px;">💡 Lezzet İkilisi!</strong>
+                <p id="suggestionText" style="margin: 5px 0; font-size: 13px; color: #555;">...</p>
+                <div style="margin-top: 8px; font-weight: bold; color: #333;" id="suggestionProduct"></div>
+            </div>
+            <span onclick="closeSuggestion()" style="cursor: pointer; color: #999; font-size: 20px;">&times;</span>
+        </div>
+        <button id="addSuggestionBtn" style="width: 100%; background: #e63946; color: white; border: none; padding: 8px; border-radius: 6px; margin-top: 10px; cursor: pointer; font-weight: 600;">
+            Sepete Ekle (+<span id="suggestionPrice">0</span>₺)
+        </button>
+    </div>
+
+    <style>
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+
+    <script src="/static/js/script.js?v=999"></script>
+</body>
+
+</html>

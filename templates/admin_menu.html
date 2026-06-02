@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Menü Yönetimi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/admin.css">
+    <style>
+        /* Modal ve Form Düzeni İçin Ek CSS */
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-col {
+            flex: 1;
+        }
+
+        .form-col label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .section-title {
+            margin-top: 20px;
+            margin-bottom: 15px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>
+            <img src="/static/images/icons/menu.svg" alt="Menü" width="28" height="28"
+                style="vertical-align: middle; margin-right: 8px;">
+            Menü Yönetimi
+        </h1>
+        <a href="/admin" class="geri-linki">
+            <img src="/static/images/icons/settings.svg" alt="Admin" width="16" height="16"
+                style="vertical-align: middle; margin-right: 5px;">
+            Admin Paneline Dön
+        </a>
+    </header>
+
+    <div class="admin-container">
+        <button id="showAddForm" class="add-btn">+ Yeni Menü Öğesi Ekle</button>
+
+        <div id="menuForm" class="data-form" style="display: none;">
+            <h3 id="formTitle">Yeni Menü Öğesi</h3>
+            <input type="hidden" id="menuId" value="">
+
+            <div class="form-group">
+                <label for="edit_ad">Ürün Adı</label>
+                <input type="text" id="edit_ad" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="edit_fiyat">Fiyat (₺)</label>
+                <input type="number" id="edit_fiyat" class="form-control" step="0.01" min="0" required>
+            </div>
+
+            <div class="form-group">
+                <label for="edit_kategori">Kategori</label>
+                <select id="edit_kategori" class="form-control" required>
+                    <option value="Ana Yemek">Ana Yemek</option>
+                    <option value="Başlangıç">Başlangıç</option>
+                    <option value="Tatlı">Tatlı</option>
+                    <option value="İçecek">İçecek</option>
+                    <option value="Çorba">Çorba</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="edit_aciklama">Açıklama</label>
+                <textarea id="edit_aciklama" class="form-control" rows="2"></textarea>
+            </div>
+
+            <div class="section-title">Besin Değerleri & Detaylar</div>
+
+            <div class="form-row">
+                <div class="form-col">
+                    <label for="edit_kalori">Kalori (kcal)</label>
+                    <input type="number" id="edit_kalori" class="form-control" placeholder="0">
+                </div>
+                <div class="form-col">
+                    <label for="edit_protein">Protein (g)</label>
+                    <input type="number" id="edit_protein" class="form-control" step="0.1" placeholder="0">
+                </div>
+                <div class="form-col">
+                    <label for="edit_yag">Yağ (g)</label>
+                    <input type="number" id="edit_yag" class="form-control" step="0.1" placeholder="0">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-col">
+                    <label for="edit_karbonhidrat">Karb (g)</label>
+                    <input type="number" id="edit_karbonhidrat" class="form-control" step="0.1" placeholder="0">
+                </div>
+                <div class="form-col">
+                    <label for="edit_seker">Şeker (g)</label>
+                    <input type="number" id="edit_seker" class="form-control" step="0.1" placeholder="0">
+                </div>
+                <div class="form-col">
+                    <label for="edit_gramaj">Porsiyon (g)</label>
+                    <input type="number" id="edit_gramaj" class="form-control" placeholder="gr">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="edit_alerjenler">Alerjenler (Virgülle ayırın)</label>
+                <input type="text" id="edit_alerjenler" class="form-control" placeholder="Örn: glüten, süt, fıstık">
+            </div>
+
+            <div class="form-group">
+                <label for="edit_aktif">Durum</label>
+                <select id="edit_aktif" class="form-control">
+                    <option value="1">Aktif</option>
+                    <option value="0">Pasif</option>
+                </select>
+            </div>
+
+            <div class="form-buttons">
+                <button id="cancelForm" class="cancel-btn">İptal</button>
+                <button id="saveMenu" class="save-btn">Kaydet</button>
+            </div>
+        </div>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Ürün Adı</th>
+                    <th>Fiyat</th>
+                    <th>Kategori</th>
+                    <th>Durum</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for urun in menu %}
+                <tr>
+                    <td>{{ urun.id }}</td>
+                    <td>{{ urun.ad }}</td>
+                    <td>{{ urun.fiyat }} ₺</td>
+                    <td>{{ urun.kategori }}</td>
+                    <td>
+                        {% if urun.aktif == 1 %}
+                        <span class="aktif-badge aktif-1">Aktif</span>
+                        {% else %}
+                        <span class="aktif-badge aktif-0">Pasif</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <button class="action-btn edit-btn" data-id="{{ urun.id }}" data-ad="{{ urun.ad }}"
+                            data-fiyat="{{ urun.fiyat }}" data-kategori="{{ urun.kategori }}"
+                            data-aciklama="{{ urun.aciklama }}" data-aktif="{{ urun.aktif }}"
+                            data-kalori="{{ urun.kalori }}" data-protein="{{ urun.protein }}" data-yag="{{ urun.yag }}"
+                            data-karbonhidrat="{{ urun.karbonhidrat }}" data-seker="{{ urun.seker }}"
+                            data-gramaj="{{ urun.gramaj }}" data-alerjenler="{{ urun.alerjenler }}">
+                            Düzenle
+                        </button>
+                        <button class="action-btn delete-btn" data-id="{{ urun.id }}">Sil</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+
+    <script src="/static/js/menu-yonetim.js"></script>
+
+
+</body>
+
+</html>

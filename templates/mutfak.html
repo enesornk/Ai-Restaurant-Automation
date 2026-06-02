@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mutfak Ekranı</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <header>
+        <h1>
+            <img src="/static/images/icons/kitchen.svg" alt="Mutfak" width="28" height="28" style="vertical-align: middle; margin-right: 8px;"> 
+            Mutfak Ekranı
+        </h1>
+        <a href="/admin" class="geri-linki">
+            <img src="/static/images/icons/settings.svg" alt="Admin" width="16" height="16" style="vertical-align: middle; margin-right: 5px;">
+            Admin Paneline Dön
+        </a>
+    </header>
+    
+    <div class="kontrol-panel">
+        <div class="filtre-group">
+            <button class="kategori-bar-btn active" data-durum="hepsi">Tümü</button>
+            <button class="kategori-bar-btn" data-durum="yeni">Yeni</button>
+            <button class="kategori-bar-btn" data-durum="hazirlaniyor">Hazırlanıyor</button>
+            <button class="kategori-bar-btn" data-durum="hazir">Hazır</button>
+            <button class="kategori-bar-btn" data-durum="teslim">Teslim Edildi</button>
+        </div>
+        <div style="display: flex; align-items: center;">
+            <span id="autoRefreshStatus" style="margin-right: 10px; font-size: 0.9em; color: #666;">Otomatik yenileniyor (1 dk)</span>
+            <button id="refreshBtn" class="refresh-btn">🔄 Yenile</button>
+        </div>
+    </div>
+    
+    <div id="siparislerContainer" class="siparisler-container">
+        <!-- Siparişler JavaScript ile yüklenecek -->
+    </div>
+    
+    <script src="/static/js/mutfak.js"></script>
+</body>
+</html>

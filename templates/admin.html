@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Paneli</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+
+<body>
+    <header>
+        <h1>
+            <img src="/static/images/icons/settings.svg" alt="Admin" width="28" height="28"
+                style="vertical-align: middle; margin-right: 8px;">
+            Admin Paneli
+        </h1>
+        <a href="/logout"
+            style="color: white; text-decoration: none; background: #dc3545; padding: 5px 10px; border-radius: 5px; font-size: 14px;">Çıkış
+            Yap</a>
+    </header>
+
+    <div class="admin-container">
+        <div class="panel-grid">
+            <a href="/mutfak" class="panel-card">
+                <img src="/static/images/icons/kitchen.svg" alt="Mutfak" width="64" height="64">
+                <h3>Mutfak Ekranı</h3>
+                <p>Gelen siparişleri görüntüle ve durumlarını güncelle</p>
+                <span class="panel-btn">Mutfak Ekranına Git</span>
+            </a>
+
+            <a href="/admin/menu" class="panel-card">
+                <img src="/static/images/icons/menu.svg" alt="Menü" width="64" height="64">
+                <h3>Menü Yönetimi</h3>
+                <p>Ürünleri düzenle, ekle ve kaldır</p>
+                <span class="panel-btn">Menüyü Düzenle</span>
+            </a>
+
+            <a href="/admin/raporlar" class="panel-card">
+                <img src="/static/images/icons/chart.svg" alt="Raporlar" width="64" height="64">
+                <h3>Raporlar</h3>
+                <p>Sipariş ve satış istatistiklerini görüntüle</p>
+                <span class="panel-btn">Raporları Görüntüle</span>
+            </a>
+
+            <a href="/admin/masalar" class="panel-card">
+                <img src="/static/images/icons/table.svg" alt="Masalar" width="64" height="64">
+                <h3>Masa Yönetimi</h3>
+                <p>Masa ekle, düzenle ve QR kodları yazdır</p>
+                <span class="panel-btn">Masaları Yönet</span>
+            </a>
+        </div>
+
+        <h2>Masalar ve QR Kodlar</h2>
+        <div id="masalarContainer" class="masalar-container">
+            <!-- Masalar JavaScript ile yüklenecek -->
+        </div>
+    </div>
+
+    <!-- QR Modal -->
+    <div id="qrModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Masa QR Kodu</h3>
+            <div id="qrContainer">
+                <img id="qrImage" src="" alt="QR Kod">
+                <p>Bu QR kodu masaya yapıştırın</p>
+                <div class="url-container">
+                    <p>URL: <a id="qrUrl" href="#" target="_blank"></a></p>
+                </div>
+                <button id="downloadQr" class="download-btn">QR Kodu İndir</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <script src="/static/js/qrcode-utils.js"></script>
+    <script src="/static/js/admin.js"></script>
+</body>
+
+</html>

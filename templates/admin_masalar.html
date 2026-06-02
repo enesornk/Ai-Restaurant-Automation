@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Masa Yönetimi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+    <header>
+        <h1>
+            <img src="/static/images/icons/table.svg" alt="Masalar" width="28" height="28" style="vertical-align: middle; margin-right: 8px;"> 
+            Masa Yönetimi
+        </h1>
+        <a href="/admin" class="geri-linki">
+            <img src="/static/images/icons/settings.svg" alt="Admin" width="16" height="16" style="vertical-align: middle; margin-right: 5px;">
+            Admin Paneline Dön
+        </a>
+    </header>
+    
+    <div class="admin-container">
+        <button id="showAddForm" class="add-btn">+ Yeni Masa Ekle</button>
+        
+        <!-- Masa Ekleme/Düzenleme Formu -->
+        <div id="masaForm" class="data-form">
+            <h3 id="formTitle">Yeni Masa</h3>
+            <input type="hidden" id="masaId" value="">
+            
+            <div class="form-group">
+                <label for="masaNo">Masa Numarası</label>
+                <input type="number" id="masaNo" class="form-control" min="1" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="masaToken">Token (Boş bırakılırsa otomatik oluşturulur)</label>
+                <input type="text" id="masaToken" class="form-control" placeholder="örn: A1B2C3D4">
+            </div>
+            
+            <div class="form-buttons">
+                <button id="cancelForm" class="cancel-btn">İptal</button>
+                <button id="saveMasa" class="save-btn">Kaydet</button>
+            </div>
+        </div>
+        
+        <!-- Masalar Tablosu -->
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Masa No</th>
+                    <th>Token</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for masa in masalar %}
+                <tr>
+                    <td>{{ masa['id'] }}</td>
+                    <td>{{ masa['masa_no'] }}</td>
+                    <td><code>{{ masa['token'] }}</code></td>
+                    <td>
+                        <button class="action-btn edit-btn" data-id="{{ masa['id'] }}" 
+                                data-no="{{ masa['masa_no'] }}" data-token="{{ masa['token'] }}">Düzenle</button>
+                        <button class="action-btn delete-btn" data-id="{{ masa['id'] }}">Sil</button>
+                        <button class="action-btn qr-btn" data-no="{{ masa['masa_no'] }}" data-token="{{ masa['token'] }}">QR Kod</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- QR Modal -->
+    <div id="qrModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Masa QR Kodu</h3>
+            <div id="qrContainer">
+                <img id="qrImage" src="" alt="QR Kod">
+                <p>Bu QR kodu masaya yapıştırın</p>
+                <div class="url-container">
+                    <p>URL: <a id="qrUrl" href="#" target="_blank"></a></p>
+                </div>
+                <button id="downloadQr" class="download-btn">QR Kodu İndir</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <script>
+        // QRCode kütüphanesini global olarak tanımla
+        window.qrcode = qrcode;
+    </script>
+    <script src="/static/js/qrcode-utils.js"></script>
+    <script src="/static/js/masa-yonetim.js"></script>
+</body>
+</html>

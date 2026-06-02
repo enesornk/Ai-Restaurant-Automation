@@ -1,0 +1,456 @@
+.admin-container {
+    max-width: 900px;
+    margin: 30px auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    padding: 20px;
+}
+
+.menu-item, .masa-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: #f9f9f9;
+    border-radius: 8px;
+}
+
+.panel-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.panel-card {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 0 5px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+}
+
+.panel-card:hover {
+    transform: translateY(-5px);
+}
+
+.panel-card img {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 15px;
+}
+
+.panel-card h3 {
+    margin: 0 0 10px 0;
+    color: #333;
+}
+
+.panel-card p {
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.panel-btn {
+    display: inline-block;
+    padding: 8px 20px;
+    background: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.masalar-container, .menu-list-container {
+    margin-top: 30px;
+}
+
+.masa-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.masa-no {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.masa-token {
+    font-family: monospace;
+    background: #f5f5f5;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* Tablo Stilleri */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.data-table th, .data-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.data-table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #333;
+}
+
+.data-table tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Buton Stilleri */
+.action-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+.edit-btn {
+    background-color: #007bff;
+    color: white;
+}
+
+.delete-btn {
+    background-color: #dc3545;
+    color: white;
+}
+
+.qr-btn {
+    background-color: #28a745;
+    color: white;
+}
+
+.add-btn {
+    background-color: #28a745;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+/* Form Stilleri */
+.data-form {
+    display: none;
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.form-control {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: inherit;
+}
+
+.form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.cancel-btn {
+    background-color: #6c757d;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.save-btn {
+    background-color: #28a745;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Badge Stilleri */
+.badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+}
+
+.aktif-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+}
+
+.aktif-1 {
+    background-color: #28a745;
+}
+
+.aktif-0 {
+    background-color: #dc3545;
+}
+
+.badge-yeni, .durum-yeni {
+    background-color: #dc3545;
+}
+
+.badge-hazirlaniyor, .durum-hazirlaniyor {
+    background-color: #ffc107;
+    color: black;
+}
+
+.badge-hazir, .durum-hazir {
+    background-color: #28a745;
+}
+
+.badge-teslim, .durum-teslim {
+    background-color: #6c757d;
+}
+
+/* Modal Stilleri */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 400px;
+    text-align: center;
+}
+
+.modal-content h3 {
+    margin-top: 0;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#qrImage {
+    width: 200px;
+    height: 200px;
+    margin: 15px 0;
+}
+
+.download-btn {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.url-container {
+    margin: 10px 0;
+    word-break: break-all;
+    background: #f5f5f5;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+#qrUrl {
+    color: #007bff;
+    text-decoration: none;
+}
+
+/* Rapor Sayfası Stilleri */
+.rapor-card {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.rapor-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.rapor-data {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.veri-kart {
+    background: white;
+    border-radius: 8px;
+    padding: 15px;
+    flex: 1;
+    min-width: 150px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.05);
+}
+
+.veri-baslik {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.veri-deger {
+    font-size: 24px;
+    font-weight: bold;
+    color: #007bff;
+}
+
+.veri-deger.tutar {
+    color: #28a745;
+}
+
+.filtre-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.tarih-filtre {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.filter-btn {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Mutfak Ekranı Stilleri */
+.siparisler-container {
+    max-width: 800px;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.siparis-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    padding: 15px;
+    position: relative;
+}
+
+.siparis-header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.siparis-zaman {
+    color: #777;
+    font-size: 14px;
+}
+
+.siparis-masa {
+    font-weight: bold;
+    color: #ff4d4d;
+}
+
+.siparis-urun {
+    margin: 8px 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.durum-bar {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 15px;
+    gap: 10px;
+}
+
+.kategori-bar-btn {
+    padding: 8px 12px;
+    background: #f5f5f5;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.kategori-bar-btn.active {
+    background: #007bff;
+    color: white;
+}
+
+.kontrol-panel {
+    background: white;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+.durum-badge {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+}

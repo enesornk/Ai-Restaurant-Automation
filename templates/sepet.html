@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sepet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script defer src="/static/js/sepet.js"></script>
+</head>
+<body>
+    <header>
+        <h1>
+            <img src="/static/images/icons/cart.svg" alt="Sepet" width="24" height="24" style="vertical-align: middle; margin-right: 8px;"> 
+            Sepetiniz
+        </h1>
+    </header>
+    <main>
+        <div class="sepet-container" id="sepetAlani">
+            <!-- Ürünler buraya JS ile yüklenecek -->
+        </div>
+        <div style="text-align:center; margin-top: 20px;">
+            <button id="gonderBtn" class="sepet-butonu">
+                <span>Siparişi Gönder</span>
+            </button>
+            <br><br>
+            <a id="geri-link" class="geri-linki" href="#">
+                <img src="/static/images/icons/menu.svg" alt="Menü" width="16" height="16" style="vertical-align: middle; margin-right: 5px;">
+                Menüye Dön
+            </a>
+        </div>
+    </main>
+
+    <script>
+        // Hata ayıklama için eklendi
+        console.log('Token:', new URLSearchParams(window.location.search).get("masa_token"));
+    </script>
+</body>
+</html>
