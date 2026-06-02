@@ -58,8 +58,8 @@ Yönetici (Admin) Raporlar panelinde, işletmenin finansal sağlığını analiz
 
 1. **Depoyu Klonlayın:**
    ```bash
-   git clone https://github.com/enesornk/restoran-ai-sistemi.git
-   cd restoran-ai-sistemi
+   git clone https://github.com/enesornk/Ai-Restaurant-Automation.git
+   cd Ai-Restaurant-Automation
    ```
 2. **SQL Server & Veritabanı:**
    - MS SQL Server kurulumunun `ENES-ORNEK-ASUS\SQLEXPRESS` instance'ı veya lokal adresiniz ile aktif olduğundan emin olun.
